@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Focus X-Ray test fixture — keyboard trap</title>
+  <link rel="stylesheet" href="fixture.css">
+</head>
+<body>
+  <main id="main">
+    <h1>Keyboard trap fixture</h1>
+    <p><a class="inline-link" href="#a" id="first-link">First link</a></p>
+    <p><button class="btn good" id="trap" type="button">Tab stays here</button></p>
+  </main>
+  <script>
+    document.getElementById('trap').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        this.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Example workflow: run Focus X-Ray against a preview URL on every pull request.
+# Copy this file to .github/workflows/focusxray.yml in your repository.
+name: focus-xray
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Replace this with your preview deployment step (or a static URL).
+      - name: Resolve preview URL
+        id: preview
+        run: echo "url=https://your-preview-url.example.com" >> "$GITHUB_OUTPUT"
+
+      - name: Focus X-Ray
+        uses: lovesm0631-glitch/focusxray@main
+        with:
+          url: ${{ steps.preview.outputs.url }}
+          baseline: focusxray-baseline.json
+          fail-on: new
+          language: ko
+          comment: 'true'
+
+  # Optional mobile viewport run
+  focus-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lovesm0631-glitch/focusxray@main
+        with:
+          url: https://your-preview-url.example.com
+          viewport: 390x844
+          max-stops: 40
+          fail-on: critical
+          out: focusxray-out-mobile
+          comment: 'false'

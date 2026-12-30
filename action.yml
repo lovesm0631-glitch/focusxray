@@ -1,0 +1,109 @@
+name: 'Focus X-Ray'
+description: 'Press Tab in a real Chromium browser, diff the pixels before/after focus, and grade WCAG 2.4.7, 2.4.11, 2.4.13 and 1.4.11 with a filmstrip, JSON/Markdown/HTML reports and baseline diff.'
+branding:
+  icon: 'target'
+  color: 'purple'
+
+inputs:
+  url:
+    description: 'Target URL (or a local file/directory served by the action) to Tab through'
+    required: true
+  out:
+    description: 'Output directory'
+    required: false
+    default: 'focusxray-out'
+  max-stops:
+    description: 'Maximum Tab presses to trace'
+    required: false
+    default: '30'
+  viewport:
+    description: 'Viewport WxH, e.g. 1280x800 or 390x844'
+    required: false
+    default: '1280x800'
+  baseline:
+    description: 'Path to a previous focusxray.json (new / fixed / unchanged diff)'
+    required: false
+    default: ''
+  save-baseline:
+    description: 'Also write this run report as a baseline file (e.g. focusxray-baseline.json)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'CI gate: any | critical (2.4.7/2.4.11/trap) | new (needs baseline) | none'
+    required: false
+    default: 'any'
+  language:
+    description: 'Report language: en | ko'
+    required: false
+    default: 'en'
+  comment:
+    description: 'Post the Markdown report as a pull request comment (needs pull-requests: write)'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Install Chromium for Playwright
+      shell: bash
+      run: npx --yes playwright@1.66.1 install chromium
+    - name: Install Focus X-Ray
+      shell: bash
+      run: npm install --no-save github:lovesm0631-glitch/focusxray
+    - name: Run Focus X-Ray
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_MAX_STOPS: ${{ inputs.max-stops }}
+        INPUT_VIEWPORT: ${{ inputs.viewport }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SAVE_BASELINE: ${{ inputs.save-baseline }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_LANGUAGE: ${{ inputs.language }}
+      run: |
+        set +e
+        ARGS=("$INPUT_URL" --out "$INPUT_OUT" --max-stops "$INPUT_MAX_STOPS" --viewport "$INPUT_VIEWPORT" --fail-on "$INPUT_FAIL_ON" --lang "$INPUT_LANGUAGE")
+        if [ -n "$INPUT_BASELINE" ]; then ARGS+=(--baseline "$INPUT_BASELINE"); fi
+        if [ -n "$INPUT_SAVE_BASELINE" ]; then ARGS+=(--save-baseline "$INPUT_SAVE_BASELINE"); fi
+        ./node_modules/.bin/focusxray "${ARGS[@]}"
+        CODE=$?
+        echo "$CODE" > "$RUNNER_TEMP/focusxray-exit"
+        echo "Focus X-Ray exit code: $CODE"
+        exit 0
+    - name: Write job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.out }}/focusxray.md" ]; then
+          cat "${{ inputs.out }}/focusxray.md" >> "$GITHUB_STEP_SUMMARY"
+        fi
+    - name: Comment on pull request
+      if: always() && inputs.comment == 'true' && github.event_name == 'pull_request' && github.event.pull_request.number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        OUT_DIR: ${{ inputs.out }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        if [ -f "$OUT_DIR/focusxray.md" ]; then
+          { echo '<!-- focusxray-report -->'; cat "$OUT_DIR/focusxray.md"; } > "$RUNNER_TEMP/focusxray-comment.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/focusxray-comment.md"
+        fi
+    - name: Upload Focus X-Ray report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: focusxray-report
+        path: ${{ inputs.out }}
+        if-no-files-found: ignore
+    - name: Apply Focus X-Ray gate result
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "$RUNNER_TEMP/focusxray-exit" ]; then exit "$(cat "$RUNNER_TEMP/focusxray-exit")"; fi
+        exit 1

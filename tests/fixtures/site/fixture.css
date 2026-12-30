@@ -1,0 +1,122 @@
+/* Focus X-Ray test fixture — deliberately contains good and bad focus indicators. */
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #17161a;
+  background: #ffffff;
+  line-height: 1.5;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+  background: #ffffff;
+  border-bottom: 2px solid #17161a;
+}
+.brand { font-weight: 800; font-size: 18px; color: #17161a; text-decoration: none; }
+.site-header nav { display: flex; gap: 14px; }
+.site-header a { color: #17161a; text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+.site-header a:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 60;
+  background: #17161a;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.skip-link:focus { top: 8px; outline: 2px solid #4338CA; outline-offset: 2px; }
+
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px 220px; }
+h1 { font-size: 30px; margin: 0 0 10px; }
+p { color: #4b4a52; }
+.stack { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.good:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+.btn.no-ring { border-color: #1d4ed8; background: #1d4ed8; }
+.btn.no-ring:focus, .btn.no-ring:focus-visible { outline: none !important; box-shadow: none !important; }
+
+.btn.thin-ring { background: #ffffff; color: #17161a; border-color: #9ca3af; }
+.btn.thin-ring:focus, .btn.thin-ring:focus-visible { outline: 1px solid #cfc9c2; outline-offset: 0; }
+
+.btn.legacy-no-ring:focus, .btn.legacy-no-ring:focus-visible { outline: none !important; box-shadow: none !important; }
+.btn.legacy-thin { background: #ffffff; color: #17161a; border-color: #9ca3af; }
+.btn.legacy-thin:focus, .btn.legacy-thin:focus-visible { outline: 1px solid #d6d0c8; outline-offset: 0; }
+
+.btn.boxshadow { background: #0E7490; border-color: #0E7490; }
+.btn.boxshadow:focus, .btn.boxshadow:focus-visible { outline: none; box-shadow: 0 0 0 3px #0E7490; }
+
+.field { display: grid; gap: 6px; max-width: 360px; margin: 18px 0; }
+.field label { font-weight: 700; }
+.field input { padding: 11px 12px; font-size: 15px; border: 1px solid #9ca3af; border-radius: 8px; background: #fff; }
+.field input:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+.inline-link { color: #1d4ed8; }
+.inline-link:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; border-radius: 4px; }
+
+/* Fixed controls deliberately sitting underneath the sticky header. */
+.under-header {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  width: 200px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  color: #17161a;
+  text-decoration: none;
+  font-weight: 700;
+}
+.under-header:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+.partly-under {
+  position: fixed;
+  top: 66px;
+  left: 20px;
+  z-index: 1;
+  width: 200px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  color: #17161a;
+  text-decoration: none;
+  font-weight: 700;
+}
+.partly-under:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+footer { border-top: 1px solid #d1d5db; padding: 18px 24px; }
+footer a:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
+
+.spacer { height: 120px; }

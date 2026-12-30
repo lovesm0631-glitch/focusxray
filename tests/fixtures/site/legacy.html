@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus X-Ray test fixture — legacy baseline</title>
+  <link rel="stylesheet" href="fixture.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">Northwind</a>
+    <nav aria-label="Main">
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Keyboard focus fixture — legacy</h1>
+    <p>The previous version of the page: two old focus bugs (fixed in the current page) and no “Publish” button yet.</p>
+
+    <div class="stack">
+      <a class="btn good" id="good-btn" href="#good">Save changes</a>
+      <button class="btn legacy-no-ring" id="legacy-no-ring" type="button">Legacy publish button</button>
+      <button class="btn legacy-no-ring" id="legacy-extra" type="button">Legacy icon button</button>
+      <button class="btn legacy-thin" id="legacy-thin" type="button">Legacy thin ring</button>
+      <button class="btn boxshadow" id="boxshadow-btn" type="button">Box-shadow ring</button>
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+
+    <p>Read the <a class="inline-link" href="#notes">release notes</a> before you ship.</p>
+    <div class="spacer"></div>
+    <p id="notes">Nothing else to see here.</p>
+
+    <a class="under-header" id="under-header" href="#under">Under header</a>
+    <a class="partly-under" id="partly-under" href="#partial">Partly under header</a>
+  </main>
+
+  <footer>
+    <a href="#privacy">Privacy</a>
+  </footer>
+</body>
+</html>

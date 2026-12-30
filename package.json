@@ -1,0 +1,61 @@
+{
+  "name": "focusxray",
+  "version": "0.1.0",
+  "description": "Focus X-Ray — press Tab in a real browser and see every focus indicator with pixel evidence. WCAG 2.4.7, 2.4.11, 2.4.13 and 1.4.11 verdicts, filmstrip, JSON/Markdown/HTML reports and baseline diff. Before you ship, X-ray.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "wcag",
+    "focus-visible",
+    "focus-indicator",
+    "keyboard-navigation",
+    "a11y",
+    "playwright",
+    "cli",
+    "github-action",
+    "developer-tools"
+  ],
+  "homepage": "https://focusxray.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovesm0631-glitch/focusxray.git"
+  },
+  "bin": {
+    "focusxray": "./lib/cli/index.js"
+  },
+  "main": "./lib/core/index.js",
+  "exports": {
+    ".": "./lib/core/index.js"
+  },
+  "files": [
+    "lib",
+    "LICENSE",
+    "README.md",
+    "README.ko.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare": "node scripts/build-lib.mjs",
+    "build": "node build.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "test": "node build.mjs && node --test tests/unit.test.mjs && node --test tests/seo.test.mjs && node --test tests/license.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "serve": "node tests/dev-server.mjs",
+    "e2e": "bash tests/run-local.sh tests/e2e.py",
+    "images": "python3 tools/make-og.py",
+    "test:all": "npm test && npm run test:cli",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "esbuild": "0.24.2",
+    "typescript": "5.7.2"
+  }
+}

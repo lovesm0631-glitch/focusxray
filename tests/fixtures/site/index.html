@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus X-Ray test fixture — mixed focus indicators</title>
+  <link rel="stylesheet" href="fixture.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">Northwind</a>
+    <nav aria-label="Main">
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Keyboard focus fixture</h1>
+    <p>This page has a good focus ring, a button with no visible focus, a thin low-contrast ring, and fixed controls sitting under the sticky header.</p>
+
+    <div class="stack">
+      <a class="btn good" id="good-btn" href="#good">Save changes</a>
+      <button class="btn no-ring" id="no-ring" type="button">Publish without a ring</button>
+      <button class="btn thin-ring" id="thin-ring" type="button">Thin low-contrast ring</button>
+      <button class="btn boxshadow" id="boxshadow-btn" type="button">Box-shadow ring</button>
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+
+    <p>Read the <a class="inline-link" href="#notes">release notes</a> before you ship.</p>
+    <div class="spacer"></div>
+    <p id="notes">Nothing else to see here.</p>
+
+    <a class="under-header" id="under-header" href="#under">Under header</a>
+    <a class="partly-under" id="partly-under" href="#partial">Partly under header</a>
+    <button type="button" disabled>Disabled button (skipped)</button>
+    <div tabindex="-1">Programmatic target (skipped)</div>
+  </main>
+
+  <footer>
+    <a href="#privacy">Privacy</a>
+  </footer>
+</body>
+</html>
